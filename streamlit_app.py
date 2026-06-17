@@ -98,7 +98,7 @@ hr { border-color: rgba(255,255,255,0.06) !important; }
 # ── LOAD DATA ─────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    df = pd.read_csv(r"C:\Users\Atharva More\Desktop\UM P2\Afficionado Coffee Roasters.xlsx - Transactions.csv")
+    df = pd.read_csv("Afficionado Coffee Roasters.xlsx - Transactions.csv")
     df["revenue"] = df["transaction_qty"] * df["unit_price"]
     df["time_parsed"] = pd.to_datetime(df["transaction_time"], format="%H:%M:%S")
     df["hour"] = df["time_parsed"].dt.hour
